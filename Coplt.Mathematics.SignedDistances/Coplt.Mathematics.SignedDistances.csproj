@@ -2,8 +2,8 @@
 
     <PropertyGroup>
         <Nullable>enable</Nullable>
-        <LangVersion>13.0</LangVersion>
-        <TargetFrameworks>net8.0;net9.0</TargetFrameworks>
+        <LangVersion>14.0</LangVersion>
+        <TargetFramework>net10.0</TargetFramework>
         <TransformOnBuild>true</TransformOnBuild>
         <TransformOutOfDateOnly>false</TransformOutOfDateOnly>
         <NoWarn>CS8981;CS0169</NoWarn>
@@ -19,7 +19,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Coplt.Mathematics\Coplt.Mathematics.csproj"/>
+        <ProjectReference Include="..\Coplt.Mathematics.Old\Coplt.Mathematics.Old.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -34,11 +34,14 @@
     </ItemGroup>
 
     <ItemGroup>
-        <TextTemplate Include="**\*.tt"/>
+        <TextTemplate Include="**\*.tt" />
     </ItemGroup>
 
     <!--    Inputs="@(TextTemplate)" Outputs="@(TextTemplate->'%(RelativeDir)%(Filename).cs')"-->
-    <Target Name="TextTemplateTransform" BeforeTargets="PrepareForBuild" Inputs="@(TextTemplate)" Outputs="@(TextTemplate->'%(RelativeDir)%(Filename).cs')">
-        <Exec WorkingDirectory="$(ProjectDir)" Command="dotnet tool run t4 -v %(TextTemplate.Identity) -o %(TextTemplate.RelativeDir)%(TextTemplate.Filename).cs -I=%(TextTemplate.RelativeDir)" EnvironmentVariables="ProjectDir=$(ProjectDir)"/>
+    <Target Name="TextTemplateTransform" BeforeTargets="PrepareForBuild" Inputs="@(TextTemplate)"
+        Outputs="@(TextTemplate->'%(RelativeDir)%(Filename).cs')">
+        <Exec WorkingDirectory="$(ProjectDir)"
+            Command="dotnet tool run t4 -v %(TextTemplate.Identity) -o %(TextTemplate.RelativeDir)%(TextTemplate.Filename).cs -I=%(TextTemplate.RelativeDir)"
+            EnvironmentVariables="ProjectDir=$(ProjectDir)" />
     </Target>
 </Project>
